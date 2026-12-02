@@ -362,8 +362,6 @@
   }
 
   show math.pi: it => math.upright(it)
-  show math.gt.eq: math.gt.eq.slant
-  show math.lt.eq: math.lt.eq.slant
   show math.parallel: math.class("relation", [/#h(-.25em)/])
   show math.parallel.eq: math.class("relation", box(
     width: .9em,
