@@ -1,7 +1,7 @@
 #import "state.typ": mode-state, question-count-points-state
 #import "const.typ": HANDOUTS, OUTLINE, _QUESTION
 #import "counter.typ": counter-chapter, counter-placeholder, counter-question
-#import "tools.typ": _list-numbering, _trim-content
+#import "tools.typ": _list-numbering, _trim-content, _reset-marker
 
 // 设置每节每题的默认分数
 #let set-per-pts(..pts) = context {
@@ -87,11 +87,11 @@
 #let question(
   body,
   indent: 0em,
-  first-line-indent: 0em,
-  hanging-indent: auto,
+  body-indent: 1em,
+  hang: false,
   label: "1.",
   label-color: black,
-  label-weight: 100,
+  label-weight: 400,
   with-heading-label: false,
   sub-label: auto,
   points: none,
@@ -111,16 +111,18 @@
   // 讲义模式下，由于标题设置了offset = 1，这里的headings第一个均为 0，需要去掉
   let headings = counter(heading).get().filter(v => v > 0)
   let label = _format-label(label, label-color, label-weight, with-heading-label, headings)
-  let body = terms(
+  let body = list(
+    marker: label,
     indent: indent,
-    hanging-indent: if hanging-indent == auto { measure(label).width + 1em } else { hanging-indent },
-    separator: h(1em, weak: true),
-    terms.item(
-      label,
+    body-indent: body-indent,
+    {
+      let first-line-indent-space = measure(label).width + body-indent
+      set par(hanging-indent: -first-line-indent-space) if hang // 若悬挂，则题干非首行不缩进
       _format-points(points, points-prefix, points-suffix, points-separate)
-        + h(first-line-indent)
-        + _trim-content[#body],
-    ),
+      if hang and points != none and points-separate { h(first-line-indent-space) } // 题干和分数分离后，若悬挂的首行缩进
+      set list(marker: _reset-marker()) // 恢复原来的列表标记，避免题干中出现的列表标记被覆盖
+      _trim-content[#body]
+    },
   )
 
   v(top)

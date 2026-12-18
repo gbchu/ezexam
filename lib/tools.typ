@@ -47,6 +47,36 @@
   (t: page-margin, b: page-margin)
 }
 
+#let _first-is-enum(body) = body.func() == enum.item
+#let _first-is-list(body) = body.func() == list.item
+#let _reset-marker() = {
+  let current-marker = list.marker
+  let marker-type = type(current-marker)
+  if marker-type == array { return (current-marker.first(), ..current-marker) }
+  if marker-type == function { return items => current-marker(items - 1) }
+  current-marker
+}
+
+#let _handle-marker(marker, item) = {
+  let item-body = item.body
+  item-body = if item-body.has("children") { item-body.children } else { (item-body,) }
+  (marker, ..item-body).join()
+}
+
+// 修复当题目以列表开头且数学公式高度较高时，题号和列表对不齐的问题
+#let _handle-list-item(body) = {
+  if _first-is-enum(body) {
+    return _handle-marker(box(numbering(enum.numbering, 1)) + h(enum.body-indent, weak: true), body)
+  }
+  if _first-is-list(body) {
+    return _handle-marker(
+      box(list(marker: _reset-marker(), none)),
+      body,
+    )
+  }
+  body
+}
+
 #let _SPECIAL-CHAR-REGEX = regex("[《（【]")
 // 以特殊字符，数学公式开头的行特殊处理
 #let _trim-left-space(body) = {
@@ -54,7 +84,6 @@
     assert(not body.block, message: "block level formulas are not allowed at the beginning!")
     return h(-.25em) + body
   }
-
   show _SPECIAL-CHAR-REGEX: it => box(it)
   body
 }
@@ -68,10 +97,12 @@
   if body.has("children") {
     body = body.children
     if _is_empty(body.first()) { body = body.slice(1) } // 去除开头的空行，换行
-    body.first() = _trim-left-space(body.first())
+    let _body-first = body.first()
+    body.first() = _trim-left-space(_handle-list-item(_body-first))
+    set enum(start: 2) if _first-is-enum(_body-first) // 若题干以有序列表开头，则从 2 开始编号
     body.join()
   } else {
-    _trim-left-space(body)
+    _trim-left-space(_handle-list-item(body))
   }
 }
 
