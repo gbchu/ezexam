@@ -47,9 +47,11 @@
   enum-numbering: "（1.i.a）",
   enum-spacing: 2em,
   enum-indent: 0pt,
+  enum-body-indent: 0.5em,
   list-marker: ([•], [‣], [–]),
   list-spacing: auto,
   list-indent: 0pt,
+  list-body-indent: 0.5em,
   ref-color: rgb("#0a6e96"),
   resume: true,
   watermark: none,
@@ -347,8 +349,8 @@
     if not resume { counter-question.update(0) }
   }
 
-  set enum(numbering: enum-numbering, spacing: enum-spacing, indent: enum-indent)
-  set list(marker: list-marker, spacing: list-spacing, indent: list-indent)
+  set enum(numbering: enum-numbering, spacing: enum-spacing, indent: enum-indent, body-indent: enum-body-indent)
+  set list(marker: list-marker, spacing: list-spacing, indent: list-indent, body-indent: list-body-indent)
   set table.cell(align: horizon + center, stroke: .5pt)
   set underline(offset: .25em)
   show ref: set text(ref-color)
