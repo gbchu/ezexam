@@ -23,8 +23,8 @@
   outline-chapter-weight: 700,
   outline-chapter-color: purple,
   font: (
-    "Times New Roman",
-    "TeX Gyre Termes", //（无 Times New Roman 时的 fallback）
+    (name: "Times New Roman", covers: "latin-in-cjk"),
+    (name: "TeX Gyre Termes", covers: "latin-in-cjk"), //（无 Times New Roman 时的 fallback）
     "Noto Serif CJK SC", // 中文字体
   ),
   font-math: (
