@@ -66,7 +66,10 @@
 // 修复当题目以列表开头且数学公式高度较高时，题号和列表对不齐的问题
 #let _handle-list-item(body) = {
   if _first-is-enum(body) {
-    return _handle-marker(box(numbering(enum.numbering, 1)) + h(enum.body-indent, weak: true), body)
+    return _handle-marker(
+      box(numbering(enum.numbering, _fallback(enum.start, 1))) + h(enum.body-indent, weak: true),
+      body,
+    )
   }
   if _first-is-list(body) {
     return _handle-marker(
@@ -94,12 +97,13 @@
   if _is_empty(body) { return body }
   // 去除新的段落以数学公式开头时，左侧加间距的问题
   show parbreak: [ \ ]
+  set list(marker: _reset-marker()) // 恢复原来的列表标记，避免题干中出现的列表标记被覆盖
   if body.has("children") {
     body = body.children
     if _is_empty(body.first()) { body = body.slice(1) } // 去除开头的空行，换行
     let _body-first = body.first()
     body.first() = _trim-left-space(_handle-list-item(_body-first))
-    set enum(start: 2) if _first-is-enum(_body-first) // 若题干以有序列表开头，则从 2 开始编号
+    set enum(start: _fallback(enum.start, 1) + 1) if _first-is-enum(_body-first) // 若题干以有序列表开头，则后面开始的编号+1
     body.join()
   } else {
     _trim-left-space(_handle-list-item(body))
