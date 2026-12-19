@@ -1,4 +1,4 @@
-#import "tools.typ": _trim-content
+#import "tools.typ": _preprocess-content
 
 #let _CHOICE_MIN_GAP = .15in
 
@@ -6,7 +6,7 @@
   if choice.func() not in (image, table) {
     return par(
       hanging-indent: indent + body-indent + measure(label).width,
-      h(indent) + label + h(body-indent, weak: true) + _trim-content(choice),
+      h(indent) + label + h(body-indent, weak: true) + _preprocess-content(choice),
     )
   }
 

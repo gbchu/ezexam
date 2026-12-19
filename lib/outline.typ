@@ -5,7 +5,7 @@
   subject-state,
 )
 #import "counter.typ": counter-chapter, counter-explain, counter-question, counter-title
-#import "tools.typ": _create-seal, _fallback, _patch-font, _trim-content, page-restart
+#import "tools.typ": _create-seal, _fallback, _patch-font, _preprocess-content, page-restart
 #import "question.typ": tot-pts
 
 // 封面
@@ -226,7 +226,7 @@
     #counter-explain.step()
     #list(
       marker: if show-number { context numbering("1.", ..counter-explain.get()) },
-      text(color, _trim-content(body)),
+      text(color, _preprocess-content(body)),
     )
   ]
   v(bottom)
