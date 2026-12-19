@@ -95,6 +95,7 @@ This template can help Chinese university, primary, middle and high school teach
   - 前置页码递增异常的问题。
 - 修复目录页码显示不正确的问题。
 - 修复不显示页码时弥封线消失的问题。
+- 修复中文的引号使用西文标点的问题 [#12](https://github.com/gbchu/ezexam/issues/12)）。
 
 #### 变更
 - 修改 `setup` 方法的 `par-justify` 和 `gap` 默认值。
