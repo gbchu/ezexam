@@ -4,7 +4,7 @@
 #import "state.typ": chapter-pages-state, page-restart-state, real-page-state
 
 // enum 列表的编号方式
-#let _list-numbering(number-style) = (..n) => {
+#let _enum-numbering(number-style) = (..n) => {
   assert(type(number-style) == array and number-style.len() > 0, message: "enum-numbering must be a non-empty array")
   let nums = n.pos()
   numbering(number-style.at(nums.len() - 1, default: number-style.last()), nums.last())
@@ -80,8 +80,8 @@
   body
 }
 
-#let _SPECIAL-CHAR-REGEX = regex("[《（【]")
 // 以特殊字符，数学公式开头的行特殊处理
+#let _SPECIAL-CHAR-REGEX = regex("[《（【]")
 #let _trim-left-space(body) = {
   if body.func() == math.equation {
     assert(not body.block, message: "block level formulas are not allowed at the beginning!")
@@ -93,21 +93,21 @@
 
 #let _is_empty(body) = body in ([ ], parbreak(), [])
 
-#let _trim-content(body) = {
+#let _preprocess-content(body) = {
   if _is_empty(body) { return body }
+  let children = if body.has("children") { body.children } else { (body,) }
+  // 去除开头的空行、换行
+  if _is_empty(children.first()) { children = children.slice(1) }
+  let first-item = children.first()
+  children.first() = _trim-left-space(_handle-list-item(first-item))
   // 去除新的段落以数学公式开头时，左侧加间距的问题
   show parbreak: [ \ ]
-  set list(marker: _reset-marker()) // 恢复原来的列表标记，避免题干中出现的列表标记被覆盖
-  if body.has("children") {
-    body = body.children
-    if _is_empty(body.first()) { body = body.slice(1) } // 去除开头的空行，换行
-    let _body-first = body.first()
-    body.first() = _trim-left-space(_handle-list-item(_body-first))
-    set enum(start: _fallback(enum.start, 1) + 1) if _first-is-enum(_body-first) // 若题干以有序列表开头，则后面开始的编号+1
-    body.join()
-  } else {
-    _trim-left-space(_handle-list-item(body))
-  }
+  // 恢复原来的列表标记，避免题干中出现的列表标记从第2个样式开始
+  set list(marker: _reset-marker())
+  // 若题干以有序列表开头，则后续编号 +1
+  set enum(start: _fallback(enum.start, 1) + 1) if _first-is-enum(first-item)
+
+  children.join()
 }
 
 // 生成弥封线
@@ -266,6 +266,7 @@
 
 #let eu = $upright(e)$
 #let iu = $upright(i)$
+// 向量
 #let vect(letter) = {
   if [#letter].has("children") { return math.arrow(letter) }
   math.bold(letter)
