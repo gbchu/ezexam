@@ -80,6 +80,7 @@ This template can help Chinese university, primary, middle and high school teach
 - 新增 `answer-table` 方法，方便解析时按表格展示选择题答案。
 
 #### 修复
+- 修复 `question` 以列表开头时题号与内容对不齐的问题（[#11](https://github.com/gbchu/ezexam/issues/11)）。
 - 修复部分场景下公式中中文字体被自动加粗的问题。
 - 修复调节段落行距时，多行选项之间行距不变的问题。
 - 修复 `strong` 不生效、`terms` 的 `term` 不加粗的问题。
@@ -90,11 +91,10 @@ This template can help Chinese university, primary, middle and high school teach
   - 页码清零导致目录页未从 1 开始的问题。
   - 试卷开启 `gap-line` 时封面页显示分割线的问题。
 - 修复 `draft`
-  - `paper` 为 `a3` 时翻转且分栏的问题。
+  - 当 `paper` 设置为 `a3` 翻转且分栏的问题。
   - 前置页码递增异常的问题。
 - 修复目录页码显示不正确的问题。
 - 修复不显示页码时弥封线消失的问题。
-- 修复 `question` 以列表开头时题号与内容对不齐的问题（[#11](https://github.com/gbchu/ezexam/issues/11)）。
 
 #### 变更
 - 修改 `setup` 方法的 `par-justify` 和 `gap` 默认值。
