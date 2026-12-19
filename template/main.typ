@@ -40,7 +40,14 @@
 
 #question[
   已知集合$A = {sin (7pi)/6,cos (5pi)/3,tan (5pi)/4}$，$B = {-sqrt(3)/2,-1/2,1}$，则$A inter B=$ #paren[C]
-  #choices(top: 10pt, bottom: 5pt, [${-sqrt(3)/2,-1/2}$], [${-sqrt(3)/2,1}$], [${-1/2,1}$], [${-sqrt(3)/2,-1/2,1}$])
+  #choices(
+    top: 10pt,
+    bottom: 5pt,
+    [${-sqrt(3)/2,-1/2}$],
+    [${-sqrt(3)/2,1}$],
+    [${-1/2,1}$],
+    [${-sqrt(3)/2,-1/2,1}$],
+  )
 ]
 
 #question[
@@ -73,7 +80,12 @@
 = 多选题：本题共 #sec-q-cnt 小题，每小题 #per-pts 分，共 #sec-pts 分.在每小题给出的选项中，有多项符合题目要求.全部选对的得 6 分，部分选对的得部分分，有选错的得 0 分.
 #question[
   设$z=3+2iu$，则 #paren[ACD]
-  #choices([$overline(z)=3-2iu$], [$|z|=5$], [$z^2=5+12iu$], [$frac(z+3, z-1) in$ *R*])
+  #choices(
+    [$overline(z)=3-2iu$],
+    [$|z|=5$],
+    [$z^2=5+12iu$],
+    [$frac(z+3, z-1) in$ *R*],
+  )
 ]
 
 #question[
@@ -123,7 +135,6 @@
   )[
     + 证明：$D E parallel$ 平面$B C C_(1)B_(1)$；
     + 设$C C_(1)=2$，直线$D E$与平面$A C C_(1)A_(1)$所成的角为$45°$，求直线$D E$到平面$B C C_(1)B_(1)$的距离.
-
   ]
 ]
 
