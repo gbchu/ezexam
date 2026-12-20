@@ -17,6 +17,34 @@
 #let a4-landscape-2cols = (..a4-landscape, columns: 2)
 #let a4-landscape-2cols-binding = (..a4-2cols-binding, flipped: true)
 
+#let a4x3 = (
+  ..a4-landscape,
+  height: 630mm,
+  width: 297mm,
+  columns: 3,
+)
+
+#let a4x3-binding = (
+  ..a4-landscape-binding,
+  height: 630mm,
+  width: 297mm,
+  columns: 3,
+)
+
+#let a4x4 = (
+  ..a4-landscape,
+  height: 840mm,
+  width: 297mm,
+  columns: 4,
+)
+
+#let a4x4-binding = (
+  ..a4-landscape-binding,
+  height: 840mm,
+  width: 297mm,
+  columns: 4,
+)
+
 // 字体
 #let heiti = ("SimHei", "Noto Sans CJK SC")
 #let kaiti = ("STKaiti",)
