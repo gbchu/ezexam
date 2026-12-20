@@ -232,7 +232,7 @@
 // 中文着重号
 #let _han-zi = regex("\p{Han}")
 #let emph-dot(body) = {
-  show _han-zi: it => box(place(text("·", .7em), dx: .4em, dy: .7em) + it)
+  show _han-zi: it => box(place(text("·", 1.5em), dx: .25em, dy: .7em) + it)
   body
 }
 
