@@ -325,10 +325,12 @@
   set text(font: font, font-size, lang: "zh")
 
   set heading(
-    numbering: (..item) => (
-      numbering(_fallback(heading-numbering, mode-config.heading-numbering), ..item.pos().filter(v => v > 0))
-        + h(_fallback(heading-body-indent, mode-config.heading-body-indent))
-    ),
+    numbering: if heading-numbering != none {
+      (..item) => (
+        numbering(_fallback(heading-numbering, mode-config.heading-numbering), ..item.pos().filter(v => v > 0))
+          + h(_fallback(heading-body-indent, mode-config.heading-body-indent))
+      )
+    },
     hanging-indent: _fallback(heading-hanging-indent, mode-config.heading-hanging-indent),
     offset: mode-config.heading-offset,
   )
