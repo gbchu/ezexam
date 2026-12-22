@@ -239,6 +239,28 @@
   body
 }
 
+// 波浪线
+#let _curve-path = (
+  curve.move((0%, 10%)),
+  curve.cubic((20%, 0%), (30%, 30%), (50%, 30%), relative: true),
+  curve.cubic(auto, (30%, -30%), (50%, -30%), relative: true),
+)
+#let wave-under(
+  body,
+  color: black,
+  thickness: 3pt,
+  wave-w: 4pt,
+  wave-h: 3pt,
+  offset: 3pt,
+) = {
+  let wave = tiling(size: (wave-w, wave-h), curve(stroke: color + 0.5pt, .._curve-path))
+  underline(
+    stroke: (thickness: thickness, paint: wave),
+    evade: false,
+    offset: offset,
+  )[#body]
+}
+
 // 带圈数字
 #let circ-num(num) = {
   assert(type(num) == int and num >= 0 and num <= 20, message: "ezexam: circled number only support 0 ~ 20")
