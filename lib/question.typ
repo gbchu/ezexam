@@ -7,7 +7,7 @@
   let points = pts.pos()
   assert(
     points.all(item => item == none or type(item) in (int, float) and item > 0),
-    message: "points expected positive number or none, found " + repr(points),
+    message: "ezexam: points expected positive number or none, found " + repr(points),
   )
   let chapter-index = counter-chapter.get().first() - 1
   // 第1章没有调用chapter方法时
@@ -72,7 +72,7 @@
   if points == none { return }
   assert(
     type(points) in (int, float) and points > 0,
-    message: "points expected positive number, found " + repr(points),
+    message: "ezexam: points expected positive number, found " + repr(points),
   )
   [#box(prefix)#points#suffix#if separate [ \ ]]
 }
@@ -125,7 +125,7 @@
 
   v(top)
   if ref-on [
-    #assert(supplement != auto, message: "supplement expected none, str, content, function")
+    #assert(supplement != auto, message: "ezexam: supplement expected none, str, content, function")
     #show figure.where(kind: _QUESTION): it => {
       set block(breakable: true)
       align(left, it.body)

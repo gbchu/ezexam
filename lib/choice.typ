@@ -53,12 +53,12 @@
   ..options,
 ) = {
   let args-named = options.named()
-  assert(args-named.len() == 0, message: "choices no " + repr(args-named) + " parameters")
+  assert(args-named.len() == 0, message: "ezexam: choices no " + repr(args-named) + " parameters")
   // 使用layout获取当前父元素的宽度
   layout(container => {
     let choices-arr = options.pos()
     let choice-number = choices-arr.len()
-    assert(choice-number > 0, message: "choices must have at least one option")
+    assert(choice-number > 0, message: "ezexam: choices must have at least one option")
     // 拼接选项并添加标签和间距;获取选项中最长的宽度
     let max-width = 0pt
     for i in range(choice-number) {

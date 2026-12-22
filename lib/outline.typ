@@ -117,7 +117,7 @@
 ) = context {
   assert(
     type(info) == dictionary and info.len() > 0,
-    message: "info expected dictionary, found " + repr(info),
+    message: "ezexam: info expected dictionary, found " + repr(info),
   )
 
   set text(font: _patch-font(heiti), size, weight: weight)
@@ -149,7 +149,7 @@
 
 #let solution-env(name: "参考答案", paper: (:), body) = context {
   if not answer-state.get() { return }
-  assert(type(paper) == dictionary, message: "paper expected dictionary")
+  assert(type(paper) == dictionary, message: "ezexam: paper expected dictionary")
   set page(..paper) if paper.len() > 0
   let pre-mode = mode-state.get()
   let set-mode(_mode) = mode-state.update(_mode)
@@ -193,7 +193,7 @@
   show-number: true,
 ) = context {
   if not answer-state.get() { return }
-  assert(type(inset) == dictionary, message: "inset expected dictionary, found " + str(type(inset)))
+  assert(type(inset) == dictionary, message: "ezexam: inset expected dictionary, found " + str(type(inset)))
   let inset = (x: 8pt, top: 20pt, bottom: 20pt) + inset
   v(top)
   block(

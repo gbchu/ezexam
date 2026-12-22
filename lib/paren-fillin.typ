@@ -25,14 +25,14 @@
 }
 
 #let _draw-line(len, stroke, offset, body) = {
-  assert(type(len) == length or len == 1fr, message: "expect length, 1fr")
+  assert(type(len) == length or len == 1fr, message: "ezexam: expect length, 1fr")
   set box(stroke: (bottom: stroke), inset: (bottom: offset), outset: (bottom: offset))
   body = align(center, body)
   if len == 1fr {
     box(width: len, body)
   } else {
     let len = len.to-absolute()
-    assert(len > 4pt, message: "len must > 4pt")
+    assert(len > 4pt, message: "ezexam: len must > 4pt")
 
     let (first-line-useable-width, container-width) = _get-space()
     let rest-len = len - first-line-useable-width
