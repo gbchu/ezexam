@@ -63,7 +63,7 @@ This template can help Chinese university, primary, middle and high school teach
   - 新增 `enum-body-indent` 参数，用于设置有序列表内容缩进。
   - 新增 `list-body-indent` 参数，用于设置无序列表内容缩进。
   - 新增 `outline-chapter-width`、`outline-chapter-weight`、`outline-chapter-color`，可为目录页章节部分添加样式及对齐方式。
-  - `paper` 新增预设值：`a3-3cols`、`a3-binding`、`a3-3cols-binding`、`a4-2cols`、`a4-2cols-binding`、`a4-landscape`、`a4-landscape-binding`、`a4-landscape-2cols`、`a4-landscape-2cols-binding`、`a4x3`、`a4x4`、`a4x3-binding`、`a4x4-binding`。
+  - `paper` 新增预设值：`a3-3cols`、`a3-binding`、`a3-3cols-binding`、`a4-2cols`、`a4-2cols-binding`、`a4-landscape`、`a4-landscape-binding`、`a4-landscape-2cols`、`a4-landscape-2cols-binding`、`a4x3`、`a4x4`、`a4x3-binding`、`a4x4-binding`、`b5`、`b5-binding`、`b5-2cols`、`a4-2cols-binding`、`b5-landscape`、`b5-landscape-binding`、`b5-landscape-2cols`、`b5-landscape-2cols-binding`。
 - `question`
   - 新增 `sub-label` 参数，用于设置解答题中子问题的编号方式。
   - 新增 `body-indent` 参数，用于设置题目内容的缩进。
@@ -78,6 +78,9 @@ This template can help Chinese university, primary, middle and high school teach
 - 新增 `eu`、`iu`，用于输入自然常数和虚数正体；调整平行且相等的形状，符合国内输入样式。
 - 新增 `vect` 方法，方便输入向量：单字母加粗，多字母加箭头。
 - 新增 `answer-table` 方法，方便解析时按表格展示选择题答案。
+- 语文增强
+  - 新增 `gaozhi` 方法，方便添加作文格。
+  - 新增 `wave-under` 方法，方便添加波浪线。
 
 #### 修复
 - 修复 `question` 以列表开头时题号与内容对不齐的问题（[#11](https://github.com/gbchu/ezexam/issues/11)）。
