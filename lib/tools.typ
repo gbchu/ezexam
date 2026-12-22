@@ -249,10 +249,10 @@
 #let wave-under(
   body,
   color: black,
-  thickness: 0.05em,
-  amplitude: 0.3em,
-  wave-width: 0.4em,
-  offset: 0.2em,
+  thickness: .05em,
+  amplitude: .3em,
+  wave-width: .4em,
+  offset: .2em,
 ) = context {
   let amplitude = amplitude.to-absolute()
   let wave = tiling(
