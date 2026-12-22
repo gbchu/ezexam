@@ -245,17 +245,22 @@
   curve.cubic((20%, 0%), (30%, 30%), (50%, 30%), relative: true),
   curve.cubic(auto, (30%, -30%), (50%, -30%), relative: true),
 )
+
 #let wave-under(
   body,
   color: black,
-  thickness: 3pt,
-  wave-w: 4pt,
-  wave-h: 3pt,
-  offset: 3pt,
-) = {
-  let wave = tiling(size: (wave-w, wave-h), curve(stroke: color + 0.5pt, .._curve-path))
+  thickness: 0.05em,
+  amplitude: 0.3em,
+  wave-width: 0.4em,
+  offset: 0.2em,
+) = context {
+  let amplitude = amplitude.to-absolute()
+  let wave = tiling(
+    size: (wave-width.to-absolute(), amplitude),
+    curve(stroke: (thickness.to-absolute()) + color, .._curve-path),
+  )
   underline(
-    stroke: (thickness: thickness, paint: wave),
+    stroke: (thickness: amplitude, paint: wave),
     evade: false,
     offset: offset,
   )[#body]
