@@ -146,10 +146,11 @@
     )
 
     let seal = ({ FIRST_PAGE }: _create-seal(info: seal-line-student-info))
-    if seal-line-scope == FIRST_PAGE { return seal }
-    seal.insert({ ODD_PAGE }, _create-seal())
-    if seal-line-scope == EVERY_PAGE {
-      seal.insert({ EVERY_PAGE }, _create-seal(rotate-deg: 90deg, rotate-origin: right + bottom))
+    if seal-line-scope != FIRST_PAGE {
+      seal.insert({ ODD_PAGE }, _create-seal())
+      if seal-line-scope == EVERY_PAGE {
+        seal.insert({ EVERY_PAGE }, _create-seal(rotate-deg: 90deg, rotate-origin: right + bottom))
+      }
     }
     seal
   }
