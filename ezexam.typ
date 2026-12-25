@@ -42,8 +42,8 @@
   h1-size: auto,
   heading-font: heiti,
   heading-color: black,
-  heading-top: 10pt,
-  heading-bottom: 15pt,
+  heading-top: 20pt,
+  heading-bottom: 20pt,
   enum-numbering: "（1.i.a）",
   enum-spacing: 2em,
   enum-indent: 0pt,
@@ -345,10 +345,8 @@
       // 讲义模式下，由于设置了 offset = 1 导致1级变2，2变3，字体会降一级，这里设置回默认值
       _mode == HANDOUTS and it.depth == 2
     ) { 1.2em } else { 1em }
-
-    v(heading-top)
+    set block(above: heading-top, below: heading-bottom)
     text(heading-color, font: _patch-font(heading-font), it, size)
-    v(heading-bottom)
     if not resume { counter-question.update(0) }
   }
 
