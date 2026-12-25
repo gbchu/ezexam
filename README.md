@@ -106,6 +106,9 @@ This template can help Chinese university, primary, middle and high school teach
 - 修改 `question` 方法 `points-prefix`、`label-weight` 默认值。
 - 修改 `subject` 方法的 `top`、`bottom` 默认值。
 
+#### 优化
+- 优化试卷模式下的多级标题显示，该模式下不显示父标题的编号；在使用多级标题时，通过修改 `heading-numbering` 可以为多级标题设置不同的编号方式，编号规则：编号间按照逗号（,）分隔的字符串
+
 ### 0.3.1
 
 #### 新增
