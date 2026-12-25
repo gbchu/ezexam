@@ -327,10 +327,23 @@
 
   set heading(
     numbering: if heading-numbering != none {
-      (..item) => (
-        numbering(_fallback(heading-numbering, mode-config.heading-numbering), ..item.pos().filter(v => v > 0))
-          + h(_fallback(heading-body-indent, mode-config.heading-body-indent))
-      )
+      (..item) => {
+        let is-exam = mode-state.get() == EXAM
+        let heading-numbering = _fallback(heading-numbering, mode-config.heading-numbering)
+        let items = item.pos()
+        // 试卷模式下，若heading 是字符串且按照逗号(,)分隔
+        if is-exam and type(heading-numbering) == str {
+          heading-numbering = heading-numbering
+            .split(",")
+            .filter(v => v.trim() != "")
+            .at(item.len() - 1, default: heading-numbering)
+        }
+        numbering(
+          heading-numbering,
+          ..if is-exam { (items.last(),) } else { items.filter(v => v > 0) },
+        )
+        h(_fallback(heading-body-indent, mode-config.heading-body-indent))
+      }
     },
     hanging-indent: _fallback(heading-hanging-indent, mode-config.heading-hanging-indent),
     offset: mode-config.heading-offset,
