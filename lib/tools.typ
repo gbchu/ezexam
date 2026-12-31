@@ -3,22 +3,16 @@
 #import "counter.typ": counter-title
 #import "state.typ": answer-color-state, answer-state, chapter-pages-state, page-restart-state, real-page-state
 
-// enum 列表的编号方式
-#let _enum-numbering(number-style) = (..n) => {
-  assert(
-    type(number-style) == array and number-style.len() > 0,
-    message: "ezexam: enum-numbering must be a non-empty array",
-  )
-  let nums = n.pos()
-  numbering(number-style.at(nums.len() - 1, default: number-style.last()), nums.last())
-}
-
 #let _patch-font(font) = text.font.slice(0, -1) + font
+#let _auto-fallback(value, default) = if value == auto { default } else { value }
 
-#let _fallback(value, default) = if value == auto { default } else { value }
+// 以逗号分隔的字符串处理
+#let _handle-comma-separated-str(body, arr) = (
+  body.split(",").filter(v => v.trim() != "").at(arr.len() - 1, default: body)
+)
 
 #let _get-margin-x(margin, default-margin: 1in) = {
-  let page-margin = _fallback(margin, default-margin)
+  let page-margin = _auto-fallback(margin, default-margin)
   if type(page-margin) != dictionary {
     return (l: page-margin, r: page-margin)
   }
@@ -40,7 +34,7 @@
 }
 
 #let _get-margin-y(margin, default-margin: 1in) = {
-  let page-margin = _fallback(margin, default-margin)
+  let page-margin = _auto-fallback(margin, default-margin)
   if type(page-margin) == dictionary {
     return (
       t: page-margin.at("top", default: default-margin),
@@ -70,7 +64,7 @@
 #let _handle-list-item(body) = {
   if _first-is-enum(body) {
     return _handle-marker(
-      box(numbering(enum.numbering, _fallback(enum.start, 1))) + h(enum.body-indent, weak: true),
+      box(numbering(enum.numbering, _auto-fallback(enum.start, 1))) + h(enum.body-indent, weak: true),
       body,
     )
   }
@@ -108,7 +102,7 @@
   // 恢复原来的列表标记，避免题干中出现的列表标记从第2个样式开始
   set list(marker: _reset-marker())
   // 若题干以有序列表开头，则后续编号 +1
-  set enum(start: _fallback(enum.start, 1) + 1) if _first-is-enum(first-item)
+  set enum(start: _auto-fallback(enum.start, 1) + 1) if _first-is-enum(first-item)
 
   children.join()
 }
@@ -174,7 +168,7 @@
   prefix: "【",
   suffix: "】",
 ) = context text(
-  font: _fallback(font, text.font.slice(0, -1) + heiti),
+  font: _auto-fallback(font, text.font.slice(0, -1) + heiti),
   weight: weight,
   color,
 )[#prefix#body#box(suffix)#h(0.45em, weak: true)]
