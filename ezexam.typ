@@ -117,8 +117,8 @@
     ),
   ).at(mode)
 
-  import "lib/tools.typ": _fallback, _get-margin-x, _get-margin-y, _patch-font
-  page-numbering = _fallback(page-numbering, mode-config.page-numbering)
+  import "lib/tools.typ": _auto-fallback, _get-margin-x, _get-margin-y, _handle-comma-separated-str, _patch-font
+  page-numbering = _auto-fallback(page-numbering, mode-config.page-numbering)
   // 除目录页的页码检测：包含两个1,两个1中间不能是连续空格、包含数字
   let is-match = (
     [#page-numbering].func() == [#zh-arabic].func()
@@ -246,7 +246,7 @@
     let page-columns = page.columns
     place(horizon)[
       #set par(leading: .5em)
-      #set text(watermark-size, watermark-color, font: _fallback(watermark-font, text.font))
+      #set text(watermark-size, watermark-color, font: _auto-fallback(watermark-font, text.font))
       #grid(
         columns: page-columns * (1fr,),
         ..page-columns * (rotate(watermark-rotate, watermark),),
@@ -329,23 +329,20 @@
     numbering: if heading-numbering != none {
       (..item) => {
         let is-exam = mode-state.get() == EXAM
-        let heading-numbering = _fallback(heading-numbering, mode-config.heading-numbering)
+        let heading-numbering = _auto-fallback(heading-numbering, mode-config.heading-numbering)
         let items = item.pos()
-        // 试卷模式下，若heading 是字符串且按照逗号(,)分隔
+        // 试卷模式下，若 heading 是字符串且按照逗号(,)分隔
         if is-exam and type(heading-numbering) == str {
-          heading-numbering = heading-numbering
-            .split(",")
-            .filter(v => v.trim() != "")
-            .at(item.len() - 1, default: heading-numbering)
+          heading-numbering = _handle-comma-separated-str(heading-numbering, items)
         }
         numbering(
           heading-numbering,
           ..if is-exam { (items.last(),) } else { items.filter(v => v > 0) },
         )
-        h(_fallback(heading-body-indent, mode-config.heading-body-indent))
+        h(_auto-fallback(heading-body-indent, mode-config.heading-body-indent))
       }
     },
-    hanging-indent: _fallback(heading-hanging-indent, mode-config.heading-hanging-indent),
+    hanging-indent: _auto-fallback(heading-hanging-indent, mode-config.heading-hanging-indent),
     offset: mode-config.heading-offset,
   )
   show heading: it => {
@@ -354,7 +351,7 @@
     let level = it.level
     let size = if (
       (_mode == EXAM and level == 1) or (_mode == HANDOUTS and level == 2) or (_mode == SOLUTION and level <= 2)
-    ) { _fallback(h1-size, mode-config.h1-size) } else if (
+    ) { _auto-fallback(h1-size, mode-config.h1-size) } else if (
       // 讲义模式下，由于设置了 offset = 1 导致1级变2，2变3，字体会降一级，这里设置回默认值
       _mode == HANDOUTS and it.depth == 2
     ) { 1.2em } else { 1em }

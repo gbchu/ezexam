@@ -1,6 +1,6 @@
 #import "state.typ": answer-color-state, answer-state
 #import "counter.typ": counter-placeholder, counter-question
-#import "tools.typ": _fallback, _get-margin-x, _is_empty
+#import "tools.typ": _auto-fallback, _get-margin-x, _is_empty
 
 #let _get-answer(body, placeholder, with-number, update) = {
   if answer-state.get() { return text(answer-color-state.get(), body) }
