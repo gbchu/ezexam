@@ -81,7 +81,8 @@
   space
   context {
     let result = _get-answer(body, placeholder, with-number, update)
-    if result == placeholder or _is_empty(result.child) {
+    let res = if result.has("children") { result.children } else { result.child }
+    if result == placeholder or _is_empty(res) {
       _draw-line(len, stroke, offset / 2, result)
     } else {
       underline(
